@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Key Terms Flashcards — Management Accounting Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-navy: #0b1b33; --bg-navy-2: #13294b; --bg-canvas: #f4f7fb; --bg-surface: #ffffff; --bg-subtle: #eef2f7;
+      --text-primary: #0f172a; --text-secondary: #475569; --text-muted: #64748b; --border-light: #e2e8f0; --border-medium: #cbd5e1;
+      --accent-amber: #d97706; --accent-amber-bright: #f59e0b; --accent-teal: #0f766e; --accent-teal-soft: #ccfbf1;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 999px; --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --transition: 0.2s ease;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary); line-height: 1.62; }
+    a { color: inherit; text-decoration: none; }
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(11, 27, 51, 0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.12); color: #fff; }
+    .header-top { max-width: 1160px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-tag { background: var(--accent-amber-bright); color: var(--bg-navy); font-weight: 800; font-size: 0.75rem; padding: 0.3rem 0.55rem; border-radius: var(--radius-sm); }
+    .brand-title { margin: 0; font-size: 0.98rem; font-weight: 700; }
+    .brand-sub { margin: 0; font-size: 0.74rem; color: #cbd5e1; }
+    .primary-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .top-pill { font-size: 0.84rem; font-weight: 600; padding: 0.42rem 0.85rem; border-radius: var(--radius-full); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); transition: var(--transition); }
+    .top-pill:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .top-pill.active { background: var(--accent-amber-bright); color: var(--bg-navy); border-color: var(--accent-amber-bright); }
+    .unit-strip-wrap { background: var(--bg-navy-2); border-top: 1px solid rgba(255,255,255,0.08); }
+    .unit-strip { max-width: 1160px; margin: 0 auto; padding: 0.45rem 1.25rem; display: flex; gap: 0.35rem; overflow-x: auto; }
+    .unit-link { flex-shrink: 0; font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.72rem; border-radius: var(--radius-full); color: #cbd5e1; }
+    .unit-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .page-banner { background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%); color: #fff; padding: 1.85rem 1.25rem; border-bottom: 4px solid var(--accent-amber-bright); }
+    .page-banner-inner { max-width: 1160px; margin: 0 auto; }
+    .page-banner h1 { margin: 0.4rem 0 0.35rem; font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; }
+    .page-banner p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+    .main-wrap { max-width: 1160px; margin: 0 auto; padding: 1.75rem 1.25rem 3.5rem; }
+    .toolbar { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 0.9rem 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 1.35rem; box-shadow: var(--shadow-sm); }
+    .ctl { font-family: var(--font-sans); font-size: 0.86rem; padding: 0.45rem 0.75rem; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); background: var(--bg-surface); color: var(--text-primary); }
+    .score-pill { background: var(--accent-teal-soft); color: var(--accent-teal); font-weight: 700; font-size: 0.86rem; padding: 0.4rem 0.85rem; border-radius: var(--radius-full); }
+    .badge { display: inline-block; font-size: 0.74rem; font-weight: 700; padding: 0.22rem 0.6rem; border-radius: var(--radius-full); background: var(--bg-subtle); color: var(--bg-navy); }
+    .stage { max-width: 680px; margin: 0 auto 1.25rem; perspective: 1200px; }
+    .card-3d { cursor: pointer; outline: none; }
+    .card-inner { position: relative; min-height: 310px; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--bg-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-lg); padding: 1.6rem; box-shadow: var(--shadow-md); display: flex; flex-direction: column; justify-content: space-between; }
+    .back { transform: rotateY(180deg); background: #fcfdff; }
+    .term { margin: 0.75rem 0; font-size: clamp(1.35rem, 2.8vw, 1.85rem); font-weight: 800; color: var(--bg-navy); text-align: center; }
+    .def { margin: 0.45rem 0 0.75rem; font-size: 0.98rem; }
+    .ex { font-size: 0.86rem; color: var(--text-secondary); background: var(--bg-canvas); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border-left: 3px solid var(--accent-amber-bright); }
+    .controls { max-width: 680px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .btn-mini { appearance: none; border: 1px solid var(--border-medium); background: var(--bg-surface); color: var(--bg-navy); font-family: var(--font-sans); font-size: 0.84rem; font-weight: 700; padding: 0.48rem 0.85rem; border-radius: var(--radius-sm); cursor: pointer; }
+    .btn-mini:hover { background: #fef3c7; border-color: var(--accent-amber-bright); }
+    .btn-flip { appearance: none; border: none; background: var(--accent-amber-bright); color: var(--bg-navy); font-family: var(--font-sans); font-size: 0.86rem; font-weight: 800; padding: 0.5rem 1.05rem; border-radius: var(--radius-sm); cursor: pointer; }
+    .site-footer { background: var(--bg-navy); color: #cbd5e1; padding: 1.5rem 1.25rem; text-align: center; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">UWI · MA</span>
+        <div>
+          <p class="brand-title">Management Accounting Study Hub</p>
+          <p class="brand-sub">Key Terms Flashcards · Units 1–8</p>
+        </div>
+      </a>
+      <nav class="primary-links" aria-label="Main Navigation">
+        <a href="index.html" class="top-pill">Overview</a>
+        <a href="practice-test.html" class="top-pill">Practice Test</a>
+        <a href="flashcards.html" class="top-pill active">Flashcards</a>
+      </nav>
+    </div>
+    <div class="unit-strip-wrap">
+      <nav class="unit-strip" aria-label="Unit Study Pages">
+        <a href="unit-1.html" class="unit-link">Unit 1</a>
+        <a href="unit-2.html" class="unit-link">Unit 2</a>
+        <a href="unit-3.html" class="unit-link">Unit 3</a>
+        <a href="unit-4.html" class="unit-link">Unit 4</a>
+        <a href="unit-5.html" class="unit-link">Unit 5</a>
+        <a href="unit-6.html" class="unit-link">Unit 6</a>
+        <a href="unit-7.html" class="unit-link">Unit 7</a>
+        <a href="unit-8.html" class="unit-link">Unit 8</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <h1>Key Terms Flashcards</h1>
+      <p>Click any card (or press Space/Enter) to flip between term and plain-English meaning + example.</p>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="toolbar">
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+        <select id="card-unit" class="ctl" aria-label="Filter flashcards by unit">
+          <option value="all">All Units (1–8)</option>
+          <option value="exam-1">Final Part 1 (Units 4–7)</option>
+          <option value="exam-2">Final Part 2 (Unit 8)</option>
+          <option value="1">Unit 1</option>
+          <option value="2">Unit 2</option>
+          <option value="3">Unit 3</option>
+          <option value="4">Unit 4</option>
+          <option value="5">Unit 5</option>
+          <option value="6">Unit 6</option>
+          <option value="7">Unit 7</option>
+          <option value="8">Unit 8</option>
+        </select>
+        <input type="search" id="card-search" class="ctl" placeholder="Search term or meaning..." aria-label="Search flashcards" />
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+        <span id="card-counter" style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);">Card 1 of 1</span>
+        <span class="score-pill" id="card-mastery">Mastered: 0 / 0</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="card-3d" id="card-box" tabindex="0" role="button" aria-label="Flip card">
+        <div class="card-inner" id="card-inner">
+          <div class="face">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge" id="front-unit">UNIT 1</span>
+              <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Click to flip</span>
+            </div>
+            <h2 class="term" id="front-term">Term</h2>
+            <div style="text-align:center;font-size:0.8rem;color:var(--text-muted);">Tap card or press Flip</div>
+          </div>
+          <div class="face back">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="badge" id="back-unit">UNIT 1 · MEANING</span>
+              <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Click to flip back</span>
+            </div>
+            <div>
+              <p class="def" id="back-def">Definition</p>
+              <div class="ex" id="back-ex">Example</div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">UWI Global Campus · Management Accounting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn-mini" id="prev-btn">← Previous</button>
+      <button type="button" class="btn-flip" id="flip-btn">Flip Card</button>
+      <button type="button" class="btn-mini" id="next-btn">Next →</button>
+      <button type="button" class="btn-mini" id="shuffle-btn">Shuffle</button>
+      <button type="button" class="btn-mini" id="master-btn">Mark Mastered</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Management Accounting Study Hub · UWI Global Campus (Semester 1, 2026–2027) · Flashcards
+  </footer>
+
+  <script>
+    const CARDS = [
+      { id: "c1", unit: 1, term: "Management Accounting", def: "Internal accounting focused on planning, controlling, and decision-making for managers.", ex: "Preparing internal budget and cost reports for department heads." },
+      { id: "c2", unit: 2, term: "High-Low Method", def: "Separates mixed costs into fixed and variable parts using the highest and lowest activity levels.", ex: "b = (High Cost - Low Cost) / (High Activity - Low Activity)." },
+      { id: "c3", unit: 2, term: "Prime & Conversion Costs", def: "Prime = Direct Materials + Direct Labour; Conversion = Direct Labour + Manufacturing Overhead.", ex: "Direct labour is part of both prime and conversion cost." },
+      { id: "c4", unit: 3, term: "Economic Order Quantity (EOQ)", def: "Order size that minimizes combined annual ordering and holding costs.", ex: "Balances frequent small orders against large, costly inventory holdings." },
+      { id: "c5", unit: 4, term: "Predetermined OAR", def: "Estimated manufacturing overhead divided by estimated cost driver before the period begins.", ex: "OAR = Estimated MOH / Estimated Direct Labour or Machine Hours." },
+      { id: "c6", unit: 4, term: "Under- / Over-Applied Overhead", def: "Difference between actual MOH and applied MOH (OAR × actual activity).", ex: "Actual MOH > Applied MOH means overhead is under-applied." },
+      { id: "c7", unit: 5, term: "Equivalent Units (EUP)", def: "Whole-unit equivalent of work done on partially finished units plus completed units.", ex: "400 units at 60% completion equal 240 equivalent units." },
+      { id: "c8", unit: 6, term: "Contribution Margin", def: "Sales revenue minus all variable costs (both manufacturing and variable selling/admin).", ex: "Shows how much money is available to cover fixed costs and earn profit." },
+      { id: "c9", unit: 7, term: "Break-Even Point (BEP)", def: "Sales level where total revenue equals total costs and net operating income is zero.", ex: "BEP (units) = Fixed Costs / CM per Unit." },
+      { id: "c10", unit: 7, term: "Margin of Safety", def: "Excess of budgeted or actual sales over break-even sales.", ex: "Measures how far sales can fall before incurring a loss." },
+      { id: "c11", unit: 8, term: "Cash Budget", def: "Detailed plan of expected cash receipts, cash disbursements, and ending cash balances.", ex: "Central to Final Exam Part 2 along with interpreting cash flow for management and staff." }
+    ];
+
+    const STORAGE_KEY = "uwi_ma_multipage_mastery_v1";
+    function loadMastery() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+    }
+    function saveMastery(m) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(m)); } catch (e) {}
+    }
+
+    function matchesScope(unitNum, scope) {
+      if (scope === "all") return true;
+      if (scope === "exam-1") return unitNum >= 4 && unitNum <= 7;
+      if (scope === "exam-2") return unitNum === 8;
+      return Number(scope) === unitNum;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const state = {
+      unit: params.get("unit") || "all",
+      search: "",
+      order: CARDS.map((c) => c.id),
+      idx: 0,
+      flipped: false,
+      mastery: loadMastery()
+    };
+
+    function getVisible() {
+      const q = state.search.trim().toLowerCase();
+      return state.order
+        .map((id) => CARDS.find((c) => c.id === id))
+        .filter(Boolean)
+        .filter((c) => {
+          if (!matchesScope(c.unit, state.unit)) return false;
+          if (!q) return true;
+          return c.term.toLowerCase().includes(q) || c.def.toLowerCase().includes(q) || c.ex.toLowerCase().includes(q);
+        });
+    }
+
+    function render() {
+      const list = getVisible();
+      const counter = document.getElementById("card-counter");
+      const masteryEl = document.getElementById("card-mastery");
+      const inner = document.getElementById("card-inner");
+      const masterBtn = document.getElementById("master-btn");
+
+      const masteredTotal = CARDS.filter((c) => Boolean(state.mastery[c.id])).length;
+      masteryEl.textContent = `Mastered: ${masteredTotal} / ${CARDS.length}`;
+
+      if (!list.length) {
+        counter.textContent = "Card 0 of 0";
+        document.getElementById("front-unit").textContent = "NONE";
+        document.getElementById("front-term").textContent = "No matching cards";
+        document.getElementById("back-unit").textContent = "NONE";
+        document.getElementById("back-def").textContent = "Try a different search or filter.";
+        document.getElementById("back-ex").textContent = "";
+        inner.classList.remove("flipped");
+        masterBtn.disabled = true;
+        return;
+      }
+
+      if (state.idx >= list.length) state.idx = 0;
+      if (state.idx < 0) state.idx = list.length - 1;
+
+      const card = list[state.idx];
+      counter.textContent = `Card ${state.idx + 1} of ${list.length}`;
+      document.getElementById("front-unit").textContent = `UNIT ${card.unit}`;
+      document.getElementById("front-term").textContent = card.term;
+      document.getElementById("back-unit").textContent = `UNIT ${card.unit} · MEANING`;
+      document.getElementById("back-def").textContent = card.def;
+      document.getElementById("back-ex").textContent = `Example: ${card.ex}`;
+
+      inner.classList.toggle("flipped", state.flipped);
+      masterBtn.disabled = false;
+      masterBtn.textContent = state.mastery[card.id] ? "✓ Mastered (Unmark)" : "Mark Mastered";
+    }
+
+    function flipCard() {
+      if (!getVisible().length) return;
+      state.flipped = !state.flipped;
+      render();
+    }
+
+    document.getElementById("card-unit").value = state.unit;
+    document.getElementById("card-unit").addEventListener("change", (e) => {
+      state.unit = e.target.value;
+      state.idx = 0;
+      state.flipped = false;
+      render();
+    });
+    document.getElementById("card-search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      state.idx = 0;
+      state.flipped = false;
+      render();
+    });
+
+    const box = document.getElementById("card-box");
+    box.addEventListener("click", flipCard);
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+    document.getElementById("flip-btn").addEventListener("click", flipCard);
+    document.getElementById("prev-btn").addEventListener("click", () => { state.idx -= 1; state.flipped = false; render(); });
+    document.getElementById("next-btn").addEventListener("click", () => { state.idx += 1; state.flipped = false; render(); });
+    document.getElementById("shuffle-btn").addEventListener("click", () => {
+      state.order = [...state.order].sort(() => Math.random() - 0.5);
+      state.idx = 0;
+      state.flipped = false;
+      render();
+    });
+    document.getElementById("master-btn").addEventListener("click", () => {
+      const list = getVisible();
+      if (!list.length) return;
+      const card = list[state.idx];
+      state.mastery[card.id] = !state.mastery[card.id];
+      saveMastery(state.mastery);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

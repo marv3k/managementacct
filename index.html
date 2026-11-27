@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Management Accounting Study Guide — UWI Global Campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ========================================================================
+       DESIGN TOKENS & SHARED STYLES (GITHUB PAGES MULTI-PAGE SUITE)
+       ======================================================================== */
+    :root {
+      --bg-navy: #0b1b33;
+      --bg-navy-2: #13294b;
+      --bg-canvas: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --accent-amber: #d97706;
+      --accent-amber-bright: #f59e0b;
+      --accent-amber-soft: #fef3c7;
+      --accent-teal: #0f766e;
+      --accent-teal-soft: #ccfbf1;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 999px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sticky Top Header & Multi-Page Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 27, 51, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .header-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-tag {
+      background: var(--accent-amber-bright);
+      color: var(--bg-navy);
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .primary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-full);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: var(--transition);
+    }
+
+    .top-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .top-pill.active {
+      background: var(--accent-amber-bright);
+      color: var(--bg-navy);
+      border-color: var(--accent-amber-bright);
+    }
+
+    .unit-strip-wrap {
+      background: var(--bg-navy-2);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .unit-strip {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .unit-link {
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-full);
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+
+    .unit-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .unit-link.active {
+      background: #ffffff;
+      color: var(--bg-navy);
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 60%, #173d68 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.25rem 2.75rem;
+      border-bottom: 4px solid var(--accent-amber-bright);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      color: var(--bg-navy);
+    }
+
+    .badge.dark-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .badge.amber {
+      background: var(--accent-amber-bright);
+      color: var(--bg-navy);
+    }
+
+    .badge.teal {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .hero h1 {
+      margin: 0 0 0.65rem;
+      font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 1.35rem;
+      max-width: 820px;
+      color: #e2e8f0;
+      font-size: 1rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-amber-bright);
+      color: var(--bg-navy);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Page Container */
+    .main-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .section-head {
+      margin-bottom: 1.35rem;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      margin-bottom: 0.2rem;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+      letter-spacing: -0.015em;
+    }
+
+    .sec-desc {
+      margin: 0.3rem 0 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Assessment Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--bg-navy);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card.exam {
+      border-top-color: var(--accent-amber-bright);
+    }
+
+    .info-card h3 {
+      margin: 0.45rem 0 0.4rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--bg-navy);
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Unit Pages Grid on Home */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.15rem;
+      margin-bottom: 2rem;
+    }
+
+    .unit-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .unit-tile:hover {
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .unit-tile h3 {
+      margin: 0.55rem 0 0.4rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .unit-tile p {
+      margin: 0 0 0.7rem;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .unit-tile ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .unit-tile li {
+      margin-bottom: 0.25rem;
+    }
+
+    .tile-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--bg-subtle);
+    }
+
+    .open-link {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--bg-navy);
+      background: var(--accent-amber-soft);
+      border: 1px solid #fde68a;
+      padding: 0.42rem 0.82rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .open-link:hover {
+      background: var(--accent-amber-bright);
+    }
+
+    .mini-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 0.35rem 0.55rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .mini-link:hover {
+      background: var(--bg-subtle);
+      color: var(--bg-navy);
+    }
+
+    /* Strategy Box */
+    .strategy-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .strategy-box h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--bg-navy);
+    }
+
+    .strategy-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .strategy-box li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-navy);
+      color: #cbd5e1;
+      padding: 1.75rem 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-amber-bright);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared Multi-Page Header -->
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">UWI · MA</span>
+        <div>
+          <p class="brand-title">Management Accounting Study Hub</p>
+          <p class="brand-sub">UWI Global Campus · Semester 1, 2026–2027 · Garrison Companion</p>
+        </div>
+      </a>
+
+      <nav class="primary-links" aria-label="Main Pages">
+        <a href="index.html" class="top-pill active">Overview</a>
+        <a href="practice-test.html" class="top-pill">Practice Test</a>
+        <a href="flashcards.html" class="top-pill">Flashcards</a>
+      </nav>
+    </div>
+
+    <div class="unit-strip-wrap">
+      <nav class="unit-strip" aria-label="Unit Pages">
+        <a href="unit-1.html" class="unit-link">Unit 1</a>
+        <a href="unit-2.html" class="unit-link">Unit 2</a>
+        <a href="unit-3.html" class="unit-link">Unit 3</a>
+        <a href="unit-4.html" class="unit-link">Unit 4</a>
+        <a href="unit-5.html" class="unit-link">Unit 5</a>
+        <a href="unit-6.html" class="unit-link">Unit 6</a>
+        <a href="unit-7.html" class="unit-link">Unit 7</a>
+        <a href="unit-8.html" class="unit-link">Unit 8</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badges">
+        <span class="badge amber">Multi-Page GitHub Study Suite</span>
+        <span class="badge dark-pill">Final Exam: 60% Weighting</span>
+        <span class="badge dark-pill">Garrison, Noreen &amp; Brewer</span>
+      </div>
+      <h1>Your Complete Management Accounting Study Guide</h1>
+      <p>
+        Designed for UWI Global Campus (Semester 1, 2026–2027). Every unit has its own dedicated study page
+        with plain-English explanations based on Garrison's <em>Managerial Accounting</em>, key formulas,
+        step-by-step worked examples, and common exam traps—plus a dedicated Practice Test page and Flashcards page.
+      </p>
+      <div class="cta-row">
+        <a href="unit-1.html" class="btn-primary">Start at Unit 1 →</a>
+        <a href="practice-test.html" class="btn-secondary">Take Practice Test</a>
+        <a href="flashcards.html" class="btn-secondary">Study Flashcards</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <div class="section-head">
+      <div class="kicker">Assessment &amp; Exam Focus</div>
+      <h2 class="sec-title">How Your Grade Is Weighted &amp; Where to Focus</h2>
+      <p class="sec-desc">
+        Coursework accounts for 40% and the Final Examination accounts for 60% (split into a quiz on Units 4–7 and a Cash Budget + interpretation on Unit 8).
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <article class="info-card">
+        <span class="badge">COURSEWORK · 40%</span>
+        <h3>Assignments 1, 2 &amp; 3</h3>
+        <p>
+          <strong>Individual Assignment (10%, Sep 28):</strong> Units 1–2 costs &amp; cost functions.
+          <strong>Graded Discussion (10%, Oct 15):</strong> Unit 3 inventory records, income &amp; stock levels.
+          <strong>Group Assignment (20%, Nov 5):</strong> Units 4–5 Job Costing &amp; Process Costing.
+        </p>
+      </article>
+
+      <article class="info-card exam">
+        <span class="badge amber">FINAL EXAM PART 1 · 60% TOTAL</span>
+        <h3>Quiz on Units 4–7</h3>
+        <p>
+          Covers Job Costing &amp; OAR/variances (Unit 4), Process Costing &amp; equivalent units (Unit 5),
+          Marginal vs. Absorption Costing (Unit 6), and CVP / Break-Even / Margin of Safety (Unit 7).
+        </p>
+      </article>
+
+      <article class="info-card exam">
+        <span class="badge amber">FINAL EXAM PART 2 · 60% TOTAL</span>
+        <h3>Unit 8 Cash Budget &amp; Interpretation</h3>
+        <p>
+          Scenario-based Cash Budget with supporting schedules, plus clear written interpretation of cash
+          timing, shortfalls/surpluses, and practical advice for management and employees.
+        </p>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <div class="kicker">Dedicated Unit Pages</div>
+      <h2 class="sec-title">All 8 Units — Open Any Page to Study in Depth</h2>
+      <p class="sec-desc">
+        Upload all HTML files from this study guide into the same GitHub repository folder so every link works seamlessly.
+      </p>
+    </div>
+
+    <div class="units-grid">
+      <!-- Unit 1 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge">UNIT 1</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Weeks 1–2</span>
+          </div>
+          <h3>Management Accounting – An Overview</h3>
+          <p>Why managers need internal numbers for planning, controlling, and decision-making.</p>
+          <ul>
+            <li>Management vs. financial vs. cost accounting</li>
+            <li>Service, merchandising &amp; manufacturing firms</li>
+            <li>Merchandising COGS &amp; service income basics</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-1.html" class="open-link">Open Unit 1 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=1" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=1" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 2 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge">UNIT 2</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Weeks 1–3</span>
+          </div>
+          <h3>Cost Classification &amp; Behaviour</h3>
+          <p>How costs are grouped for products, time periods, and changes in activity.</p>
+          <ul>
+            <li>DM, DL, MOH, prime &amp; conversion costs</li>
+            <li>COGM &amp; COGS schedules; product vs. period costs</li>
+            <li>Fixed, variable &amp; mixed costs; High-Low method</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-2.html" class="open-link">Open Unit 2 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=2" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=2" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 3 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge">UNIT 3</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Weeks 4–5</span>
+          </div>
+          <h3>Inventory Valuation &amp; Control</h3>
+          <p>Tracking stock accurately, avoiding stockouts or overstocking, and spotting error impacts.</p>
+          <ul>
+            <li>Perpetual vs. periodic systems &amp; FIFO / Weighted Avg</li>
+            <li>Inventory error effects &amp; gross profit method</li>
+            <li>EOQ, reorder/min/max stock levels &amp; ethics</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-3.html" class="open-link">Open Unit 3 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=3" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=3" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 4 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge teal">UNIT 4 · FINAL PART 1</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Weeks 6–7</span>
+          </div>
+          <h3>Job Costing</h3>
+          <p>Assigning materials, labour, and overhead rates to custom jobs and batches.</p>
+          <ul>
+            <li>Allocation, apportionment &amp; Predetermined OAR</li>
+            <li>Under-/over-applied overhead &amp; adjustments</li>
+            <li>Job/batch costing, mark-up vs. margin pricing</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-4.html" class="open-link">Open Unit 4 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=4" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=4" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 5 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge teal">UNIT 5 · FINAL PART 1</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Weeks 8–9</span>
+          </div>
+          <h3>Process Costing (PC)</h3>
+          <p>Costing continuous mass production using equivalent units and loss accounting.</p>
+          <ul>
+            <li>Job costing vs. process costing &amp; process accounts</li>
+            <li>Equivalent units (EUP) &amp; cost per equivalent unit</li>
+            <li>Normal loss, abnormal loss/gain &amp; ending WIP</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-5.html" class="open-link">Open Unit 5 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=5" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=5" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 6 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge teal">UNIT 6 · FINAL PART 1</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Week 10</span>
+          </div>
+          <h3>Marginal Costing</h3>
+          <p>Separating variable and fixed costs to see contribution margin and profit shifts.</p>
+          <ul>
+            <li>Marginal (variable) vs. absorption costing</li>
+            <li>Contribution margin &amp; marginal income statement</li>
+            <li>Why profits differ when production ≠ sales</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-6.html" class="open-link">Open Unit 6 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=6" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=6" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 7 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge teal">UNIT 7 · FINAL PART 1</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Week 11</span>
+          </div>
+          <h3>CVP Analysis</h3>
+          <p>Finding break-even volume, target profit sales, and margin of safety cushion.</p>
+          <ul>
+            <li>Break-even point in units &amp; sales dollars</li>
+            <li>Target profit &amp; Margin of Safety ($ and %)</li>
+            <li>Break-even charts, assumptions &amp; limitations</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-7.html" class="open-link">Open Unit 7 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=7" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=7" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Unit 8 -->
+      <article class="unit-tile">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <span class="badge amber">UNIT 8 · FINAL PART 2</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">Week 12</span>
+          </div>
+          <h3>Budgets</h3>
+          <p>Building master and cash budgets and explaining what cash flow means for action.</p>
+          <ul>
+            <li>Forecast vs. budget &amp; Master Budget flow</li>
+            <li>Sales, production, materials &amp; COGS budgets</li>
+            <li>Cash budget, collection/payment schedules &amp; analysis</li>
+          </ul>
+        </div>
+        <div class="tile-footer">
+          <a href="unit-8.html" class="open-link">Open Unit 8 Study Page →</a>
+          <div>
+            <a href="practice-test.html?unit=8" class="mini-link">Quiz</a>
+            <a href="flashcards.html?unit=8" class="mini-link">Cards</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="strategy-box">
+      <h3>How to Study Without Burning Out</h3>
+      <ul>
+        <li><strong>Read in short blocks:</strong> Open one unit page at a time, read the <em>Plain-English Big Idea</em> first, and trace the worked math example line by line.</li>
+        <li><strong>Prioritize Units 4–8 for the Final Exam:</strong> Units 4–7 power the quiz portion and Unit 8 powers the Cash Budget + interpretation section.</li>
+        <li><strong>Test active recall:</strong> Use the <a href="practice-test.html" style="font-weight:700;color:var(--bg-navy);text-decoration:underline;">Practice Test page</a> and <a href="flashcards.html" style="font-weight:700;color:var(--bg-navy);text-decoration:underline;">Flashcards page</a> instead of passively re-reading.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>Management Accounting Study Hub · UWI Global Campus (Semester 1, 2026–2027) · Garrison Companion</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="unit-1.html">Units 1–8</a>
+        <a href="practice-test.html">Practice Test</a>
+        <a href="flashcards.html">Flashcards</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

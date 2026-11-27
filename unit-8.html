@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 8: Budgets — Study Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-navy: #0b1b33; --bg-navy-2: #13294b; --bg-canvas: #f4f7fb; --bg-surface: #ffffff; --bg-subtle: #eef2f7;
+      --text-primary: #0f172a; --text-secondary: #475569; --border-light: #e2e8f0; --border-medium: #cbd5e1;
+      --accent-amber: #d97706; --accent-amber-bright: #f59e0b; --accent-amber-soft: #fef3c7;
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-full: 999px; --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; --transition: 0.2s ease;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary); line-height: 1.66; }
+    a { color: inherit; text-decoration: none; }
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(11, 27, 51, 0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.12); color: #fff; }
+    .header-top { max-width: 1160px; margin: 0 auto; padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-tag { background: var(--accent-amber-bright); color: var(--bg-navy); font-weight: 800; font-size: 0.75rem; padding: 0.3rem 0.55rem; border-radius: var(--radius-sm); }
+    .brand-title { margin: 0; font-size: 0.98rem; font-weight: 700; }
+    .brand-sub { margin: 0; font-size: 0.74rem; color: #cbd5e1; }
+    .primary-links { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .top-pill { font-size: 0.84rem; font-weight: 600; padding: 0.42rem 0.85rem; border-radius: var(--radius-full); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); transition: var(--transition); }
+    .top-pill:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .unit-strip-wrap { background: var(--bg-navy-2); border-top: 1px solid rgba(255,255,255,0.08); }
+    .unit-strip { max-width: 1160px; margin: 0 auto; padding: 0.45rem 1.25rem; display: flex; gap: 0.35rem; overflow-x: auto; }
+    .unit-link { flex-shrink: 0; font-size: 0.78rem; font-weight: 600; padding: 0.32rem 0.72rem; border-radius: var(--radius-full); color: #cbd5e1; }
+    .unit-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    .unit-link.active { background: #fff; color: var(--bg-navy); font-weight: 700; }
+    .page-banner { background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-navy-2) 100%); color: #fff; padding: 2rem 1.25rem; border-bottom: 4px solid var(--accent-amber-bright); }
+    .page-banner-inner { max-width: 1160px; margin: 0 auto; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: var(--radius-full); background: var(--bg-subtle); color: var(--bg-navy); }
+    .badge.amber { background: var(--accent-amber-bright); color: var(--bg-navy); }
+    .badge.dark { background: rgba(255,255,255,0.14); color: #fff; }
+    .page-banner h1 { margin: 0.55rem 0 0.4rem; font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 800; }
+    .page-banner p { margin: 0; color: #e2e8f0; max-width: 780px; font-size: 0.96rem; }
+    .main-wrap { max-width: 1160px; margin: 0 auto; padding: 1.85rem 1.25rem 3.5rem; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.4rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sm); }
+    .card h2 { margin: 0 0 0.65rem; font-size: 1.18rem; font-weight: 800; color: var(--bg-navy); }
+    .big-idea { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid var(--accent-amber-bright); border-radius: var(--radius-md); padding: 1rem 1.15rem; margin-bottom: 1.25rem; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
+    ul.clean-list { margin: 0; padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.93rem; }
+    ul.clean-list li { margin-bottom: 0.5rem; }
+    .formula-box { background: var(--bg-canvas); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 0.7rem 0.85rem; margin-bottom: 0.6rem; }
+    .formula-label { font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+    .formula-expr { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 600; color: var(--bg-navy); margin-top: 0.15rem; }
+    .worked-box { background: #f8fafc; border: 1px solid var(--border-medium); border-left: 4px solid var(--bg-navy); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; margin-bottom: 1.25rem; }
+    .worked-box ol { margin: 0.5rem 0 0; padding-left: 1.25rem; font-size: 0.92rem; }
+    .worked-box li { margin-bottom: 0.35rem; }
+    .trap-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: var(--radius-md); padding: 1rem 1.15rem; color: #7f1d1d; font-size: 0.91rem; margin-bottom: 1.4rem; }
+    .pager { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--border-light); }
+    .pager-btn { display: inline-block; background: var(--bg-surface); border: 1px solid var(--border-medium); color: var(--bg-navy); font-weight: 700; font-size: 0.88rem; padding: 0.55rem 0.95rem; border-radius: var(--radius-md); }
+    .pager-btn.primary { background: var(--accent-amber-bright); border-color: var(--accent-amber-bright); }
+    body.easy-read { font-size: 1.05rem; line-height: 1.82; }
+    body.easy-read ul.clean-list li, body.easy-read .worked-box li { margin-bottom: 0.65rem; }
+    .site-footer { background: var(--bg-navy); color: #cbd5e1; padding: 1.5rem 1.25rem; text-align: center; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a href="index.html" class="brand">
+        <span class="brand-tag">UWI · MA</span>
+        <div>
+          <p class="brand-title">Management Accounting Study Hub</p>
+          <p class="brand-sub">Unit 8 · Week 12 · Final Exam Part 2 Focus</p>
+        </div>
+      </a>
+      <nav class="primary-links" aria-label="Main Navigation">
+        <a href="index.html" class="top-pill">Overview</a>
+        <a href="practice-test.html?unit=8" class="top-pill">Unit 8 Quiz</a>
+        <a href="flashcards.html?unit=8" class="top-pill">Unit 8 Cards</a>
+        <button type="button" id="easy-read-toggle" class="top-pill" style="background:transparent;cursor:pointer;">Easy Spacing: OFF</button>
+      </nav>
+    </div>
+    <div class="unit-strip-wrap">
+      <nav class="unit-strip" aria-label="All Units">
+        <a href="unit-1.html" class="unit-link">Unit 1</a>
+        <a href="unit-2.html" class="unit-link">Unit 2</a>
+        <a href="unit-3.html" class="unit-link">Unit 3</a>
+        <a href="unit-4.html" class="unit-link">Unit 4</a>
+        <a href="unit-5.html" class="unit-link">Unit 5</a>
+        <a href="unit-6.html" class="unit-link">Unit 6</a>
+        <a href="unit-7.html" class="unit-link">Unit 7</a>
+        <a href="unit-8.html" class="unit-link active">Unit 8</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="page-banner-inner">
+      <span class="badge amber">UNIT 8 · FINAL EXAM PART 2</span>
+      <span class="badge dark">Week 12 · Nov 15–21, 2026</span>
+      <h1>Budgets — Master Budget &amp; Cash Budget</h1>
+      <p>
+        Forecast vs. budget, operating budgets (sales, production, direct materials, COGS), cash collection/payment
+        schedules, preparing Cash Budgets, and interpreting results for management and staff.
+      </p>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <div class="big-idea">
+      <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#92400e;margin-bottom:0.25rem;">
+        Plain-English Big Idea (Garrison Ch. 8)
+      </div>
+      <p style="margin:0;font-size:0.97rem;">
+        A <strong>forecast</strong> predicts what might happen, whereas a <strong>budget</strong> states what management
+        plans to make happen and commits resources to achieve. For Final Exam Part 2, build the <strong>Cash Budget</strong>
+        carefully and explain clearly what cash deficits or surpluses mean for action.
+      </p>
+    </div>
+
+    <div class="two-col">
+      <article class="card" style="margin-bottom:0;">
+        <h2>1. Master Budget &amp; Operating Budgets</h2>
+        <ul class="clean-list">
+          <li><strong>Master Budget:</strong> The comprehensive financial plan for a period, combining operating budgets (sales, production, materials, labour, MOH, SG&amp;A, COGS) and financial budgets (Cash Budget, budgeted balance sheet).</li>
+          <li><strong>Sales Budget First:</strong> Everything starts with expected sales units and selling price because production and purchasing depend on customer demand.</li>
+          <li><strong>Collection &amp; Payment Schedules:</strong> Credit sales turn into cash over time (e.g., collected partly in the month of sale and partly in later months); purchases and payroll become cash outflows when paid.</li>
+        </ul>
+      </article>
+
+      <article class="card" style="margin-bottom:0;">
+        <h2>2. Cash Budget vs. Profit &amp; Interpretation</h2>
+        <ul class="clean-list">
+          <li><strong>Why Cash ≠ Profit:</strong> Net income includes non-cash expenses (like depreciation) and recognizes credit sales/expenses before or after cash moves; capital purchases or loan repayments move cash without appearing as operating expenses.</li>
+          <li><strong>Interpreting for Management:</strong> Highlight months with cash shortfalls vs. surpluses, explain timing causes (lagged collections, supplier payments, equipment buys), and recommend arranging credit lines, timing payments, or investing excess cash.</li>
+          <li><strong>Communicating with Staff:</strong> Translate targets clearly—such as collection follow-through, inventory discipline, or spending controls.</li>
+        </ul>
+      </article>
+    </div>
+
+    <article class="card">
+      <h2>3. Key Budgeting Formulas</h2>
+      <div class="two-col" style="margin-bottom:0;">
+        <div>
+          <div class="formula-box">
+            <div class="formula-label">Production Budget (Units)</div>
+            <div class="formula-expr">Required Production = Budgeted Sales + Desired Ending FG - Beginning FG</div>
+          </div>
+          <div class="formula-box" style="margin-bottom:0;">
+            <div class="formula-label">Direct Materials Purchases (Units)</div>
+            <div class="formula-expr">RM Purchases = (Production × RM/Unit) + Desired Ending RM - Beginning RM</div>
+          </div>
+        </div>
+        <div>
+          <div class="formula-box">
+            <div class="formula-label">Cash Excess / (Deficiency)</div>
+            <div class="formula-expr">Cash Excess/(Deficiency) = (Beginning Cash + Cash Receipts) - Cash Disbursements</div>
+          </div>
+          <div class="formula-box" style="margin-bottom:0;">
+            <div class="formula-label">Ending Cash Balance</div>
+            <div class="formula-expr">Ending Cash = Cash Excess/(Deficiency) + Financing (Borrowings/Repayments)</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="worked-box">
+      <div style="font-weight:800;color:var(--bg-navy);font-size:1rem;">
+        Worked Example: Production Budget, Cash Budget &amp; Interpretation
+      </div>
+      <p style="margin:0.35rem 0 0;font-size:0.91rem;color:var(--text-secondary);">
+        Budgeted sales = 1,000 units, desired ending FG = 250 units, beginning FG = 150 units.
+        Beginning cash = $8,000, cash receipts = $32,000, cash disbursements = $44,000 (minimum cash balance required = $5,000).
+      </p>
+      <ol>
+        <li><strong>Units to Produce:</strong> 1,000 + 250 - 150 = <strong>1,100 units</strong>.</li>
+        <li><strong>Cash Before Financing:</strong> ($8,000 + $32,000) - $44,000 = $40,000 - $44,000 = <strong>-$4,000 cash deficiency</strong>.</li>
+        <li><strong>Interpretation:</strong> Even with $32,000 in receipts, heavy outflows create a $4,000 shortfall and leave the firm $9,000 below its $5,000 minimum cash buffer. Management should arrange short-term credit or speed up receivables collection and communicate spending priorities to staff.</li>
+      </ol>
+    </div>
+
+    <div class="trap-box">
+      <strong>Common Exam Trap:</strong> Never include depreciation as a cash outflow on a Cash Budget—depreciation is a non-cash accounting expense. And in Final Exam Part 2, don't stop at the numbers: write clear, practical interpretation for management and employees.
+    </div>
+
+    <div class="pager">
+      <a href="unit-7.html" class="pager-btn">← Previous: Unit 7</a>
+      <a href="practice-test.html" class="pager-btn primary">Go to Practice Test →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Management Accounting Study Hub · UWI Global Campus (Semester 1, 2026–2027) · Unit 8
+  </footer>
+
+  <script>
+    const btn = document.getElementById("easy-read-toggle");
+    btn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("easy-read");
+      btn.textContent = `Easy Spacing: ${on ? "ON" : "OFF"}`;
+    });
+  </script>
+</body>
+</html>
